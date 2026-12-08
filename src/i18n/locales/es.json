@@ -1,26 +1,27 @@
 {
   "hero": {
     "role": "Senior Full-Stack Engineer · Web, Móvil y Cloud",
-    "description": "Ingeniero principal de HiveCare, un SaaS de salud con HIPAA en producción en web y en la App Store. Llevo productos del modelo de datos a producción: backends en Python con FastAPI y Django, apps en React, Next.js y Flutter, y la infraestructura en Google Cloud donde corren.",
+    "description": "Llevo productos del modelo de datos a producción: backends en Python con FastAPI y Django, apps web y móviles en React, Next.js y Flutter, y la infraestructura cloud donde corren. 5 años construyendo software para salud, industria y herramientas para desarrolladores.",
     "exploreWork": "Explora Mi Trabajo",
     "getInTouch": "Ponte en Contacto",
     "scrollDown": "Ir a la sección Sobre mí",
     "statYears": "Años de experiencia",
     "statProjects": "Proyectos publicados",
-    "statTech": "Tecnologías en mi stack"
+    "statTech": "Tecnologías en mi stack",
+    "availability": "Disponible para trabajo remoto · UTC−5"
   },
   "about": {
     "title": "Sobre Mí",
     "headingStart": "Del modelo de datos",
     "headingHighlight": "a producción",
     "paragraph1": "Soy Jose, senior full-stack engineer con 5 años de experiencia. Me gusta hacerme cargo de un producto desde el modelo de datos hasta producción: la API en Python, la base de datos en PostgreSQL, las apps web y móvil, y la infraestructura, la seguridad y la facturación que necesita un producto real.",
-    "paragraph2": "Ahora soy el ingeniero principal de HiveCare, una plataforma de mensajería y llamadas para agencias de cuidado a domicilio construida por un equipo de tres personas. Escribí el backend y las apps en Flutter, opero la infraestructura en Google Cloud, integré Stripe y convertí los requisitos de HIPAA en controles reales. Antes, en Datazucar, llevé un SIG de laboratorio para la industria azucarera cubana a un sistema desplegado y probado en campo, un proyecto que presenté en Informática 2024.",
-    "paragraph3": "También construyo herramientas para agentes de IA (servidores MCP en Vizion y SketchSlides) y escribo en Medium sobre Django, FastAPI y llevar Python a producción. Estoy abierto a roles remotos senior full-stack y backend.",
+    "paragraph2": "He construido software para salud, industria, finanzas y comercio: ERPs, plataformas de mensajería en tiempo real, sistemas geoespaciales y SaaS multi-tenant. Algunos resultados: backends para más de 500 usuarios concurrentes, procesos críticos que pasaron de 4 s a 200 ms y cierres contables con un 80–90 % menos de trabajo manual.",
+    "paragraph3": "También construyo herramientas para agentes de IA, servidores MCP que conectan asistentes como Claude con bases de datos y aplicaciones reales, y escribo en Medium sobre Django, FastAPI y cómo llevar Python a producción. Estoy abierto a roles remotos senior full-stack y backend.",
     "photoAlt": "Retrato de José Daniel García Suero",
     "highlights": [
       {
-        "title": "Ingeniero principal",
-        "text": "SaaS de salud con HIPAA en web, iOS y Android"
+        "title": "Sectores",
+        "text": "Salud, industria, finanzas y comercio"
       },
       {
         "title": "Cloud y DevOps",
@@ -30,7 +31,33 @@
         "title": "Ponente y autor",
         "text": "Informática 2024 · 29 artículos en Medium"
       }
-    ]
+    ],
+    "facts": {
+      "title": "En resumen",
+      "cta": "Hablemos",
+      "items": [
+        {
+          "label": "Rol que busco",
+          "value": "Senior Full-Stack / Backend"
+        },
+        {
+          "label": "Modalidad",
+          "value": "Remoto"
+        },
+        {
+          "label": "Zona horaria",
+          "value": "UTC−5 · coincide con EE. UU."
+        },
+        {
+          "label": "Idiomas",
+          "value": "Español nativo · Inglés profesional (C2, EF SET)"
+        },
+        {
+          "label": "Disponibilidad",
+          "value": "Abierto a propuestas"
+        }
+      ]
+    }
   },
   "tech": {
     "title": "Herramientas",

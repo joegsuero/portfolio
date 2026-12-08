@@ -2,15 +2,30 @@
 import { motion } from "framer-motion";
 import { forwardRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Code2, MapPinned, Smartphone } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Clock,
+  Code2,
+  Globe,
+  Languages,
+  Smartphone,
+  Sparkles,
+} from "lucide-react";
 
-const HIGHLIGHT_ICONS = [MapPinned, Code2, Smartphone];
+const HIGHLIGHT_ICONS = [Building2, Code2, Smartphone];
+const FACT_ICONS = [Briefcase, Globe, Clock, Languages, Sparkles];
 
 const About = forwardRef((_props, ref: any) => {
   const { t } = useTranslation();
   const highlights = t("about.highlights", { returnObjects: true }) as {
     title: string;
     text: string;
+  }[];
+  const facts = t("about.facts.items", { returnObjects: true }) as {
+    label: string;
+    value: string;
   }[];
 
   return (
@@ -25,9 +40,9 @@ const About = forwardRef((_props, ref: any) => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="flex flex-col md:flex-row gap-16 items-center"
+            className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start"
           >
-            <div className="flex-1 order-2 md:order-1">
+            <div className="flex-1">
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -102,32 +117,48 @@ const About = forwardRef((_props, ref: any) => {
               </motion.ul>
             </div>
 
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            {/* At a glance: what a recruiter needs before reaching out */}
+            <motion.aside
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
               viewport={{ once: true }}
-              className="flex-1 order-1 md:order-2 w-full max-w-md"
+              className="w-full lg:max-w-sm lg:sticky lg:top-28 rounded-2xl border border-white/10 bg-white/[0.03] p-6 glass-dark"
             >
-              <div className="relative group">
-                {/* Decorative frames */}
-                <div className="absolute -inset-4 border border-blue-500/20 rounded-2xl -z-10 group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute -inset-8 border border-white/5 rounded-2xl -z-20 group-hover:scale-110 transition-transform duration-700" />
-                
-                <div className="aspect-[4/5] bg-slate-900 rounded-2xl overflow-hidden relative shadow-2xl glass-dark">
-                  <div className="absolute inset-0 bg-blue-500/10 mix-blend-overlay group-hover:opacity-0 transition-opacity duration-500" />
-                  <img 
-                    src="/profile.webp"
-                    alt={t("about.photoAlt")}
-                    width={805}
-                    height={1080}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-500"
-                  />
-                </div>
-              </div>
-            </motion.div>
+              <p className="text-xs font-medium uppercase tracking-wider text-blue-400">
+                {t("about.facts.title")}
+              </p>
+              <dl className="mt-5 space-y-4">
+                {facts.map((fact, i) => {
+                  const Icon = FACT_ICONS[i % FACT_ICONS.length];
+                  const isAvailability = i === facts.length - 1;
+                  return (
+                    <div key={fact.label} className="flex gap-3">
+                      <Icon className="w-4 h-4 mt-0.5 shrink-0 text-blue-400" aria-hidden="true" />
+                      <div>
+                        <dt className="text-xs text-gray-500">{fact.label}</dt>
+                        <dd className="mt-0.5 flex items-center gap-2 text-sm font-medium text-gray-200">
+                          {isAvailability && (
+                            <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+                          )}
+                          {fact.value}
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
+              </dl>
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+                }
+                className="group mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground shadow-lg shadow-blue-500/20 transition-transform hover:scale-[1.02] active:scale-95"
+              >
+                {t("about.facts.cta")}
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </button>
+            </motion.aside>
           </motion.div>
         </div>
       </div>

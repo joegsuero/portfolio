@@ -1,26 +1,27 @@
 {
   "hero": {
     "role": "Senior Full-Stack Engineer · Web, Mobile & Cloud",
-    "description": "Lead engineer of HiveCare, a HIPAA-ready healthcare SaaS live on the web and the App Store. I take products from the data model to production: Python backends with FastAPI and Django, apps in React, Next.js and Flutter, and the Google Cloud infrastructure they run on.",
+    "description": "I take products from the data model to production: Python backends with FastAPI and Django, web and mobile apps in React, Next.js and Flutter, and the cloud infrastructure they run on. 5 years building software for healthcare, industry and developer tools.",
     "exploreWork": "Explore My Work",
     "getInTouch": "Get in Touch",
     "scrollDown": "Scroll to the About section",
     "statYears": "Years of experience",
     "statProjects": "Published projects",
-    "statTech": "Technologies in my stack"
+    "statTech": "Technologies in my stack",
+    "availability": "Open to remote roles · UTC−5"
   },
   "about": {
     "title": "About Me",
     "headingStart": "From data model",
     "headingHighlight": "to production",
     "paragraph1": "I'm Jose, a senior full-stack engineer with 5 years of experience. I like owning a product from the data model to production: the API in Python, the database in PostgreSQL, the web and mobile apps, and the infrastructure, security and billing work that real products need.",
-    "paragraph2": "Right now I'm the lead engineer of HiveCare, a messaging and calling platform for home-care agencies built by a three-person team. I wrote the backend and the Flutter apps, run the Google Cloud infrastructure, integrated Stripe and turned HIPAA requirements into working controls. Before that, at Datazucar, I took a lab GIS for Cuba's sugar industry to a deployed, field-piloted system, a project I presented at Informática 2024.",
-    "paragraph3": "I also build tools for AI agents (MCP servers in Vizion and SketchSlides) and write about Django, FastAPI and shipping Python on Medium. I'm open to remote senior full-stack and backend roles.",
+    "paragraph2": "I've built software for healthcare, industry, finance and commerce: ERPs, real-time messaging platforms, geospatial systems and multi-tenant SaaS. A few results: backends serving 500+ concurrent users, critical processes cut from 4 s to 200 ms, and accounting closes with 80–90% less manual work.",
+    "paragraph3": "I also build tools for AI agents, MCP servers that connect assistants like Claude to real databases and applications, and write about Django, FastAPI and shipping Python on Medium. I'm open to remote senior full-stack and backend roles.",
     "photoAlt": "Portrait of José Daniel García Suero",
     "highlights": [
       {
-        "title": "Lead engineer",
-        "text": "HIPAA-ready healthcare SaaS on web, iOS and Android"
+        "title": "Industries",
+        "text": "Healthcare, industry, finance and commerce"
       },
       {
         "title": "Cloud & DevOps",
@@ -30,7 +31,33 @@
         "title": "Speaker & writer",
         "text": "Informática 2024 · 29 articles on Medium"
       }
-    ]
+    ],
+    "facts": {
+      "title": "At a glance",
+      "cta": "Let's talk",
+      "items": [
+        {
+          "label": "Looking for",
+          "value": "Senior Full-Stack / Backend roles"
+        },
+        {
+          "label": "Work mode",
+          "value": "Remote"
+        },
+        {
+          "label": "Time zone",
+          "value": "UTC−5 · overlaps US hours"
+        },
+        {
+          "label": "Languages",
+          "value": "Native Spanish · Professional English (C2, EF SET)"
+        },
+        {
+          "label": "Availability",
+          "value": "Open to offers"
+        }
+      ]
+    }
   },
   "tech": {
     "title": "Toolkit",
