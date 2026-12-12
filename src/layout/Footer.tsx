@@ -40,6 +40,16 @@ const Footer = () => {
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
+                href={SOCIAL.orcid}
+                aria-label="ORCID"
+                title="ORCID"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-white transition-colors p-2 rounded-lg bg-white/5 border border-white/5 hover:border-white/10"
+              >
+                <span className="flex w-5 h-5 items-center justify-center text-[11px] font-bold leading-none">iD</span>
+              </a>
+              <a
                 href={`mailto:${SOCIAL.email}`}
                 aria-label={t("contact.email")}
                 className="text-gray-400 hover:text-white transition-colors p-2 rounded-lg bg-white/5 border border-white/5 hover:border-white/10"

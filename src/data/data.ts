@@ -29,6 +29,7 @@ export const SOCIAL = {
   github: "https://github.com/joegsuero",
   linkedin: "https://linkedin.com/in/joegsuero",
   medium: "https://medium.com/@joegsuero",
+  orcid: "https://orcid.org/0009-0009-7025-5942",
   mediumFeed: "https://medium.com/feed/@joegsuero",
 };
 
@@ -212,9 +213,10 @@ export const PROJECTS: Project[] = [
     inProduction: true,
     featured: true,
     gallery: [
-      { src: "/showcase/hivecare/tablet.webp", width: 1600, height: 900 },
-      { src: "/showcase/hivecare/signup.webp", width: 1440, height: 1024 },
-      { src: "/showcase/hivecare/payment.webp", width: 1440, height: 1024 },
+      { src: "/showcase/hivecare/iphone-chat.webp", width: 1600, height: 1000 },
+      { src: "/showcase/hivecare/desktop-dashboard.webp", width: 1600, height: 1000 },
+      { src: "/showcase/hivecare/iphone-admin.webp", width: 1600, height: 1000 },
+      { src: "/showcase/hivecare/desktop-chat.webp", width: 1600, height: 1000 },
     ],
   },
   {
@@ -252,13 +254,13 @@ export const PROJECTS: Project[] = [
     gallery: [{ src: "/showcase/sig/deployment.webp", width: 968, height: 677 }],
   },
   {
-    id: "django-generator",
-    tech: ["Next.js", "React", "Typescript", "Django", "Python"],
-    image: "/showcase/django-generator/django-generator.webp",
-    imageWidth: 1515,
-    imageHeight: 699,
-    live: "https://joegsuero.github.io/django-gen-editor/",
-    code: "https://github.com/joegsuero/django-generator",
+    id: "terminal-playground",
+    tech: ["React", "Typescript", "Vite"],
+    image: "/showcase/terminal-playground/terminal-playground.webp",
+    imageWidth: 1600,
+    imageHeight: 739,
+    live: "https://joegsuero.github.io/terminal-playground",
+    code: "https://github.com/joegsuero/terminal-playground",
     inProgress: true,
   },
   {
@@ -277,13 +279,13 @@ export const PROJECTS: Project[] = [
     inProgress: true,
   },
   {
-    id: "terminal-playground",
-    tech: ["React", "Typescript", "Vite"],
-    image: "/showcase/terminal-playground/terminal-playground.webp",
-    imageWidth: 1600,
-    imageHeight: 739,
-    live: "https://joegsuero.github.io/terminal-playground",
-    code: "https://github.com/joegsuero/terminal-playground",
+    id: "django-generator",
+    tech: ["Next.js", "React", "Typescript", "Django", "Python"],
+    image: "/showcase/django-generator/django-generator.webp",
+    imageWidth: 1515,
+    imageHeight: 699,
+    live: "https://joegsuero.github.io/django-gen-editor/",
+    code: "https://github.com/joegsuero/django-generator",
     inProgress: true,
   },
   // Hidden for now. Uncomment to publish (texts already exist in the locale files).
