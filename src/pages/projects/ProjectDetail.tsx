@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ExternalLink, Github, Calendar } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, ExternalLink, Github, Calendar } from "lucide-react";
 import { PROJECTS } from "@/data/data";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -254,7 +254,7 @@ export default function ProjectDetail() {
                     </div>
                   </dl>
 
-                  {(project.live || project.code) && (
+                  {(project.live || project.docs || project.code) && (
                     <div className="mt-8 pt-4 border-t border-white/5 space-y-3">
                       {project.live && (
                         <a
@@ -266,6 +266,19 @@ export default function ProjectDetail() {
                           <ExternalLink className="w-4 h-4 text-blue-400" aria-hidden="true" />
                           <span className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
                             {t("projectDetail.viewLive")}
+                          </span>
+                        </a>
+                      )}
+                      {project.docs && (
+                        <a
+                          href={project.docs}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center gap-3 p-3 rounded-lg border border-transparent hover:border-blue-500/30 hover:bg-blue-500/5 transition-all group"
+                        >
+                          <BookOpen className="w-4 h-4 text-blue-400" aria-hidden="true" />
+                          <span className="text-sm font-medium text-gray-300 group-hover:text-white transition-colors">
+                            {t("projectDetail.viewDocs")}
                           </span>
                         </a>
                       )}

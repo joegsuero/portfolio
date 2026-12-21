@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Filter, ExternalLink, Github } from "lucide-react";
+import { ArrowRight, BookOpen, Filter, ExternalLink, Github } from "lucide-react";
 import { PROJECTS } from "@/data/data";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -232,6 +232,17 @@ const ProjectsPage = () => {
                                   className="text-gray-400 hover:text-blue-400 flex items-center gap-2 transition-colors"
                                 >
                                   <ExternalLink className="w-4 h-4" />
+                                </a>
+                              )}
+                              {project.docs && (
+                                <a
+                                  href={project.docs}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  aria-label={t("projectsPage.docsAria", { title: text.title })}
+                                  className="text-gray-400 hover:text-blue-400 flex items-center gap-2 transition-colors"
+                                >
+                                  <BookOpen className="w-4 h-4" />
                                 </a>
                               )}
                             </div>

@@ -11,6 +11,8 @@ export interface Project {
   imageHeight: number;
   code?: string;
   live?: string;
+  /** Documentation site, for projects that are a library and not an app. */
+  docs?: string;
   /** "YYYY-MM". Omit when the project is still in progress. */
   completedDate?: string;
   inProgress?: boolean;
@@ -234,6 +236,50 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    id: "remote-framework",
+    tech: [
+      "Python",
+      "FastAPI",
+      "Flask",
+      "Django",
+      "gRPC",
+      "SQLAlchemy",
+      "Redis",
+      "OpenAPI",
+      "OpenTelemetry",
+    ],
+    image: "/showcase/remote-framework/remote-framework.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
+    docs: "https://joegsuero.github.io/remote-framework/",
+    code: "https://github.com/joegsuero/remote-framework",
+    inProgress: true,
+    featured: true,
+    gallery: [
+      { src: "/showcase/remote-framework/docs.webp", width: 1600, height: 1000 },
+      { src: "/showcase/remote-framework/fake.webp", width: 1600, height: 1000 },
+      { src: "/showcase/remote-framework/contract-diff.webp", width: 1600, height: 1000 },
+      { src: "/showcase/remote-framework/marketplace.webp", width: 1600, height: 1000 },
+    ],
+  },
+  {
+    id: "terminal-playground",
+    tech: ["React", "Typescript", "Vite", "xterm.js", "Zustand", "Tailwind CSS", "Vitest"],
+    image: "/showcase/terminal-playground/terminal-playground.webp",
+    imageWidth: 1600,
+    imageHeight: 900,
+    live: "https://joegsuero.github.io/terminal-playground/",
+    code: "https://github.com/joegsuero/terminal-playground",
+    inProduction: true,
+    featured: true,
+    gallery: [
+      { src: "/showcase/terminal-playground/workbench.webp", width: 1600, height: 1000 },
+      { src: "/showcase/terminal-playground/lesson.webp", width: 1600, height: 1000 },
+      { src: "/showcase/terminal-playground/docker.webp", width: 1600, height: 1000 },
+      { src: "/showcase/terminal-playground/mobile.webp", width: 1600, height: 1000 },
+    ],
+  },
+  {
     id: "sugarcane-gis",
     tech: [
       "FastAPI",
@@ -252,16 +298,6 @@ export const PROJECTS: Project[] = [
     completedDate: "2023-12",
     featured: true,
     gallery: [{ src: "/showcase/sig/deployment.webp", width: 968, height: 677 }],
-  },
-  {
-    id: "terminal-playground",
-    tech: ["React", "Typescript", "Vite"],
-    image: "/showcase/terminal-playground/terminal-playground.webp",
-    imageWidth: 1600,
-    imageHeight: 739,
-    live: "https://joegsuero.github.io/terminal-playground",
-    code: "https://github.com/joegsuero/terminal-playground",
-    inProgress: true,
   },
   {
     id: "django-erd-designer",

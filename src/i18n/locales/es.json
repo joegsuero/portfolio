@@ -87,7 +87,8 @@
     "statusInProgress": "En desarrollo",
     "statusCompleted": "Completado",
     "statusOpenSource": "Open source",
-    "statusInProduction": "En producción"
+    "statusInProduction": "En producción",
+    "docs": "Docs"
   },
   "projectsPage": {
     "badge": "Portafolio",
@@ -99,7 +100,8 @@
     "noResults": "Ningún proyecto coincide con los filtros seleccionados.",
     "clearFilters": "Limpiar Filtros",
     "codeAria": "Código fuente de {{title}}",
-    "liveAria": "Demo en vivo de {{title}}"
+    "liveAria": "Demo en vivo de {{title}}",
+    "docsAria": "Documentación de {{title}}"
   },
   "projectDetail": {
     "back": "Volver a Proyectos",
@@ -124,7 +126,8 @@
     "outcome": "Resultado",
     "gallery": "Capturas",
     "video": "Demo",
-    "inProduction": "En producción"
+    "inProduction": "En producción",
+    "viewDocs": "Leer la Documentación"
   },
   "blog": {
     "title": "Blog",
@@ -224,6 +227,50 @@
       ],
       "role": "Ingeniero full-stack y responsable de producto"
     },
+    "remote-framework": {
+      "title": "remote-framework",
+      "description": "Microservicios en Python a partir de un solo contrato, servidos en FastAPI, Flask, Django, ASGI, WSGI o gRPC.",
+      "longDescription": "Un framework open source para servicios que se llaman entre sí. Declaras un servicio una sola vez, como una clase de Python, y cada equipo lo sirve desde el framework que ya usa. Los servidores, un cliente tipado, los fakes para pruebas y los esquemas de la API salen de esa única declaración, y el núcleo no depende de ningún framework web.",
+      "problem": "Dos servicios que hablan por HTTP suelen acordar su API en tres sitios que se van separando: las vistas del servidor, las peticiones del cliente y los mocks de las pruebas. Un campo renombrado en un lado se convierte en un 500 en producción, con todas las pruebas en verde.",
+      "approach": [
+        "Una clase @service declara los recursos, sus campos, las acciones y quién puede llamarlos. De ella se generan, y contra ella se comprueban, los servidores, el cliente, los fakes, OpenAPI 3.1 y protobuf.",
+        "Un núcleo sin ningún framework web dentro y un adaptador ligero para cada uno, por HTTP o gRPC. En las pruebas, todos los servidores reciben las mismas peticiones y tienen que responder igual.",
+        "Seguro por defecto: firma HMAC o mTLS entre servicios, protección contra SSRF y secretos que nunca llegan a un log.",
+        "Pensado para los fallos: plazos compartidos entre servicios, reintentos solo donde son seguros, claves de idempotencia y un circuit breaker.",
+        "Probado en un sistema como los de producción: un marketplace de siete servicios con Postgres, Redis y trazas. Lo que sacó a la luz se corrigió en el framework."
+      ],
+      "outcome": "La versión 0.5.0 está en beta y es open source con licencia MIT: unas 4.000 pruebas, CI en Python 3.10 a 3.14 y un sitio de documentación cuyos ejemplos se ejecutan en la CI.",
+      "features": [
+        "Cliente tipado, síncrono y asíncrono, que rechaza un filtro no declarado antes de enviar la petición",
+        "fake() ejecuta en memoria el código real del servidor, así que las pruebas no necesitan mocks de HTTP",
+        "remote contract diff hace fallar la CI cuando un cambio rompería a los clientes existentes",
+        "remote doctor audita la configuración de un servicio y avisa de lo que no es seguro",
+        "Trazas y métricas con OpenTelemetry, logs etiquetados por petición y sondas de disponibilidad",
+        "Documentación para desarrolladores y llms.txt para agentes de IA"
+      ],
+      "role": "Creador y mantenedor"
+    },
+    "terminal-playground": {
+      "title": "Terminal Playground",
+      "description": "Una shell de Linux y una CLI de Docker simuladas en el navegador, con lecciones que comprueban lo que escribes.",
+      "longDescription": "Un sitio para aprender la línea de comandos usándola. Abres una pestaña y tienes una shell que se comporta como la real, con tuberías, redirecciones, tail -f y Ctrl+C, pero cada archivo, proceso y contenedor está simulado en tu navegador. Puedes romper lo que quieras y no pasa nada.",
+      "problem": "Lo más difícil de aprender la terminal suele ser todo lo que la rodea: instalar una máquina virtual con Linux o Docker, temer lo que pueda borrar un rm -rf y seguir tutoriales que te dejan copiar comandos sin entenderlos.",
+      "approach": [
+        "Un intérprete de shell escrito en TypeScript: un parser de la sintaxis de bash, un sistema de archivos virtual compartido por todos los paneles y más de 60 comandos.",
+        "Un daemon de Docker simulado, con sus imágenes, contenedores, volúmenes y redes, que responde con los mensajes de error reales de Docker.",
+        "Un motor sin nada de React, así que las pruebas lo ejecutan en Node. Recorren cada lección paso a paso y fallan si el simulador no puede ejecutar alguno.",
+        "Una interfaz centrada en la terminal, sobre xterm.js: paneles divididos al estilo de tmux, salida en vivo para ping y tail -f, y una guía que sigue los comandos que ejecutas."
+      ],
+      "outcome": "En línea y open source con licencia MIT, con 22 lecciones guiadas: 10 de Linux y 12 de Docker. Sin instalación, sin cuenta y sin servidor. Lo siguiente es Git y Kubernetes.",
+      "features": [
+        "Tuberías, redirecciones, globs, variables, alias y expansión del historial",
+        "docker run, exec, logs, build, volúmenes y redes",
+        "Lecciones que comprueban el comando que ejecutaste y nunca escriben por ti",
+        "Retos diarios, rachas y logros guardados en tu navegador",
+        "Funciona en el móvil, con una fila extra de teclas para Tab, Ctrl+C y las flechas"
+      ],
+      "role": "Creador y desarrollador"
+    },
     "sugarcane-gis": {
       "title": "SIG para la Industria Azucarera",
       "description": "Llevé un SIG de laboratorio para la industria azucarera cubana a un sistema desplegado y probado en campo, con seguimiento de cosechadoras en tiempo real.",
@@ -276,19 +323,6 @@
         "Importación de modelos Django existentes para visualizarlos",
         "Plantillas personalizables para patrones comunes",
         "Capacidades de edición colaborativa"
-      ],
-      "role": "Desarrollador Full Stack"
-    },
-    "terminal-playground": {
-      "title": "Terminal Playground",
-      "description": "Simulador de terminal interactivo en el navegador.",
-      "longDescription": "Aprende los comandos esenciales de la terminal sin instalar nada, mediante lecciones guiadas. El proyecto busca que los principiantes se sientan cómodos con la terminal en un entorno seguro e interactivo.",
-      "challenges": "Emular una terminal realista en el navegador requirió un manejo cuidadoso de la entrada del usuario y del análisis de comandos. Lo resolví implementando un intérprete de comandos propio con hooks de React para el manejo de estado.",
-      "features": [
-        "Emulador de terminal interactivo",
-        "Lecciones guiadas para principiantes",
-        "Historial de comandos",
-        "Diseño adaptable a cualquier dispositivo"
       ],
       "role": "Desarrollador Full Stack"
     },

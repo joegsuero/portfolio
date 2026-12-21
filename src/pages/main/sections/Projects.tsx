@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { motion } from "framer-motion";
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, Github } from "lucide-react";
 import { forwardRef } from "react";
 import { PROJECTS } from "@/data/data";
 import { Link } from "react-router-dom";
@@ -12,8 +12,8 @@ const Projects = forwardRef((_props, ref: any) => {
   const { t } = useTranslation();
   const getText = useProjectText();
 
-  const featured = PROJECTS.slice(0, 4);
-  // 3 projects -> 3 columns on desktop; an odd last card spans the full row on tablet
+  const featured = PROJECTS.filter((p) => p.featured);
+  // 3 projects -> 3 columns on desktop; an odd last card spans the full row
   const gridCols =
     featured.length === 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2";
   const lastCardSpan =
@@ -22,6 +22,9 @@ const Projects = forwardRef((_props, ref: any) => {
         ? "md:col-span-2 lg:col-span-1"
         : "md:col-span-2"
       : "";
+  // From 5 projects up, that last card is laid out sideways: at full width, an
+  // image on top would be taller than any other card
+  const lastIsWide = featured.length > 3 && featured.length % 2 === 1;
 
   return (
     <section
@@ -61,6 +64,7 @@ const Projects = forwardRef((_props, ref: any) => {
             {featured.map((project, index) => {
               const text = getText(project);
               const isLast = index === featured.length - 1;
+              const wide = lastIsWide && isLast;
               return (
                 <motion.article
                   key={project.id}
@@ -70,12 +74,12 @@ const Projects = forwardRef((_props, ref: any) => {
                   viewport={{ once: true, margin: "-50px" }}
                   className={`group relative ${isLast ? lastCardSpan : ""}`}
                 >
-                  <div className="bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden glass-dark h-full flex flex-col transition-all duration-500 hover:border-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/10">
-                    <div className="relative">
+                  <div className={`bg-slate-900/40 border border-white/5 rounded-3xl overflow-hidden glass-dark h-full flex flex-col transition-all duration-500 hover:border-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/10${wide ? " md:flex-row" : ""}`}>
+                    <div className={`relative${wide ? " md:w-1/2 md:flex-shrink-0" : ""}`}>
                       <ProjectBadges project={project} />
                       <Link
                         to={`/projects/${project.id}`}
-                        className="relative block overflow-hidden aspect-video"
+                        className={`relative block overflow-hidden aspect-video${wide ? " md:absolute md:inset-0 md:aspect-auto" : ""}`}
                         tabIndex={-1}
                         aria-hidden="true"
                       >
@@ -128,6 +132,16 @@ const Projects = forwardRef((_props, ref: any) => {
                               className="text-gray-400 hover:text-white flex items-center gap-2 text-sm font-medium transition-colors"
                             >
                               <ExternalLink className="w-4 h-4" /> {t("projects.liveDemo")}
+                            </a>
+                          )}
+                          {project.docs && (
+                            <a
+                              href={project.docs}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-gray-400 hover:text-white flex items-center gap-2 text-sm font-medium transition-colors"
+                            >
+                              <BookOpen className="w-4 h-4" /> {t("projects.docs")}
                             </a>
                           )}
                         </div>
