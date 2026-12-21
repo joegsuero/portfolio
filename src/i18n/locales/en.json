@@ -87,7 +87,8 @@
     "statusInProgress": "In progress",
     "statusCompleted": "Completed",
     "statusOpenSource": "Open source",
-    "statusInProduction": "In production"
+    "statusInProduction": "In production",
+    "docs": "Docs"
   },
   "projectsPage": {
     "badge": "Portfolio",
@@ -99,7 +100,8 @@
     "noResults": "No projects match your selected filters.",
     "clearFilters": "Clear Filters",
     "codeAria": "Source code for {{title}}",
-    "liveAria": "Live demo of {{title}}"
+    "liveAria": "Live demo of {{title}}",
+    "docsAria": "Documentation of {{title}}"
   },
   "projectDetail": {
     "back": "Back to Projects",
@@ -124,7 +126,8 @@
     "outcome": "Outcome",
     "gallery": "Screenshots",
     "video": "Demo",
-    "inProduction": "In production"
+    "inProduction": "In production",
+    "viewDocs": "Read the Documentation"
   },
   "blog": {
     "title": "Blog",
@@ -224,6 +227,50 @@
       ],
       "role": "Full-stack engineer and product owner"
     },
+    "remote-framework": {
+      "title": "remote-framework",
+      "description": "Python microservices from one declared contract, served in FastAPI, Flask, Django, ASGI, WSGI or gRPC.",
+      "longDescription": "An open-source framework for services that call each other. You declare a service once, as a Python class, and each team serves it from the framework it already uses. The servers, a typed client, test fakes and API schemas all come from that one declaration, and the core depends on no web framework.",
+      "problem": "Two services that talk over HTTP usually agree on their API in three places that drift apart: the server's views, the client's requests and the mocks in the tests. A field renamed on one side becomes a 500 in production, with every test still passing.",
+      "approach": [
+        "One @service class declares the resources, their fields, the actions and who may call them. Servers, client, fakes, OpenAPI 3.1 and protobuf are all generated from it and checked against it.",
+        "A core with no web framework in it and a thin adapter for each one, over HTTP or gRPC. The same requests are sent to every server in the tests, and all of them must answer the same.",
+        "Safe by default: HMAC signing or mTLS between services, SSRF protection, and secrets that never reach a log.",
+        "Built for failure: deadlines shared across services, retries only where they are safe, idempotency keys and a circuit breaker.",
+        "Proved on a production-style system: a marketplace of seven services with Postgres, Redis and traces. What it uncovered was fixed in the framework."
+      ],
+      "outcome": "Version 0.5.0 is in beta, open source under the MIT license: about 4,000 tests, CI on Python 3.10 to 3.14, and a documentation site whose examples run in CI.",
+      "features": [
+        "Typed client, sync and async, that refuses an undeclared filter before sending any request",
+        "fake() runs the real server code in memory, so tests need no HTTP mocks",
+        "remote contract diff fails CI when a change would break existing clients",
+        "remote doctor audits a service's configuration and reports what is unsafe",
+        "OpenTelemetry traces and metrics, logs tagged by request and readiness probes",
+        "Documentation for developers, plus llms.txt for AI coding agents"
+      ],
+      "role": "Creator and maintainer"
+    },
+    "terminal-playground": {
+      "title": "Terminal Playground",
+      "description": "A Linux shell and a Docker CLI simulated in the browser, with lessons that check what you type.",
+      "longDescription": "A place to learn the command line by using it. Open a tab and you have a shell that behaves like the real one, with pipes, redirects, tail -f and Ctrl+C, but every file, process and container is simulated in your browser. You can break anything and nothing happens.",
+      "problem": "The hardest part of learning the terminal is often everything around it: installing a Linux VM or Docker, worrying about what rm -rf will delete, and following tutorials that let you copy commands without understanding them.",
+      "approach": [
+        "A shell interpreter written in TypeScript: a parser for bash syntax, a virtual file system shared by every pane and more than 60 commands.",
+        "A simulated Docker daemon with its own images, containers, volumes and networks, which answers with Docker's real error messages.",
+        "An engine with no React in it, so the tests run it in Node. They execute every lesson step by step, and fail if the simulator can't run one.",
+        "A terminal-first interface on xterm.js: tmux-style split panes, live output for ping and tail -f, and a guide that follows the commands you run."
+      ],
+      "outcome": "Live and open source under the MIT license, with 22 guided lessons: 10 for Linux and 12 for Docker. No install, no account and no server. Git and Kubernetes come next.",
+      "features": [
+        "Pipes, redirects, globs, variables, aliases and history expansion",
+        "docker run, exec, logs, build, volumes and networks",
+        "Lessons that check the command you actually ran, and never type for you",
+        "Daily challenges, streaks and achievements, saved in your browser",
+        "Works on phones, with an extra key row for Tab, Ctrl+C and the arrows"
+      ],
+      "role": "Creator and developer"
+    },
     "sugarcane-gis": {
       "title": "GIS for the Sugarcane Industry",
       "description": "Took a university lab GIS for Cuba's sugar industry to a deployed, field-piloted system with real-time harvester tracking.",
@@ -276,19 +323,6 @@
         "Import existing Django models to visualize",
         "Customizable templates for common patterns",
         "Collaborative editing capabilities"
-      ],
-      "role": "Full Stack Developer"
-    },
-    "terminal-playground": {
-      "title": "Terminal Playground",
-      "description": "Interactive browser-based terminal simulator.",
-      "longDescription": "Learn core CLI commands without local setup via guided lessons. This project was designed to help beginners get comfortable with terminal commands in a safe, interactive environment.",
-      "challenges": "Creating a realistic terminal emulation in the browser required careful handling of user input and command parsing. I solved this by implementing a custom command interpreter with React hooks for state management.",
-      "features": [
-        "Interactive terminal emulator",
-        "Guided lessons for beginners",
-        "Command history",
-        "Responsive design that works on all devices"
       ],
       "role": "Full Stack Developer"
     },
