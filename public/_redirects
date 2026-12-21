@@ -1,0 +1,5 @@
+# The site uses hash routes, so these paths have no page of their own.
+# Send them to the matching route instead of "Page not found".
+/projects      /#/projects           302
+/projects/*    /#/projects/:splat    302
+/blog          /#/blog               302
