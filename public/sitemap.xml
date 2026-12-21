@@ -3,27 +3,21 @@
     <!-- Main Pages -->
     <url>
         <loc>https://joegsuero.netlify.app/</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2025-08-12</lastmod>
         <changefreq>monthly</changefreq>
         <priority>1.0</priority>
     </url>
     <url>
         <loc>https://joegsuero.netlify.app/projects</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2025-08-12</lastmod>
         <changefreq>weekly</changefreq>
         <priority>0.8</priority>
     </url>
 
     <!-- Projects -->
     <url>
-        <loc>https://joegsuero.netlify.app/projects/remote-framework</loc>
-        <lastmod>2026-12-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-    <url>
         <loc>https://joegsuero.netlify.app/projects/terminal-playground</loc>
-        <lastmod>2026-12-21</lastmod>
+        <lastmod>2025-08-12</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
