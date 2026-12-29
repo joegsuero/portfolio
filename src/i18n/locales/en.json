@@ -252,22 +252,27 @@
     },
     "terminal-playground": {
       "title": "Terminal Playground",
-      "description": "A Linux shell and a Docker CLI simulated in the browser, with lessons that check what you type.",
-      "longDescription": "A place to learn the command line by using it. Open a tab and you have a shell that behaves like the real one, with pipes, redirects, tail -f and Ctrl+C, but every file, process and container is simulated in your browser. You can break anything and nothing happens.",
-      "problem": "The hardest part of learning the terminal is often everything around it: installing a Linux VM or Docker, worrying about what rm -rf will delete, and following tutorials that let you copy commands without understanding them.",
+      "description": "Five terminals in the browser (Linux, Docker, Git, Kubernetes and SQL), with lessons that check what you type.",
+      "longDescription": "A place to learn the command line by using it. Open a tab and you have a terminal that behaves like the real one: pipes, tail -f and Ctrl+C in the shell, conflicts to solve in Git, pods that restart in Kubernetes. Every file, container and cluster is simulated in your browser, and only the database is real: a PostgreSQL that runs there too. You can break anything and nothing happens.",
+      "problem": "The hardest part of learning the terminal is often everything around it: installing a Linux VM, Docker or a cluster, worrying about what rm -rf will delete, and following tutorials that let you copy commands without understanding them.",
       "approach": [
-        "A shell interpreter written in TypeScript: a parser for bash syntax, a virtual file system shared by every pane and more than 60 commands.",
-        "A simulated Docker daemon with its own images, containers, volumes and networks, which answers with Docker's real error messages.",
+        "A shell interpreter written in TypeScript: a parser for bash syntax, a virtual file system shared by every pane, permissions that are enforced and more than 200 commands.",
+        "A simulated Docker daemon and Kubernetes cluster. Images are built from your Dockerfile, pods are scheduled and restarted while you watch, and the errors are the ones the real tools give.",
+        "Git on those same files, with the commit ids the real one would give. SQL is not simulated: it is PostgreSQL compiled to WebAssembly, in a web worker.",
         "An engine with no React in it, so the tests run it in Node. They execute every lesson step by step, and fail if the simulator can't run one.",
         "A terminal-first interface on xterm.js: tmux-style split panes, live output for ping and tail -f, and a guide that follows the commands you run."
       ],
-      "outcome": "Live and open source under the MIT license, with 22 guided lessons: 10 for Linux and 12 for Docker. No install, no account and no server. Git and Kubernetes come next.",
+      "outcome": "Live and open source under the MIT license, with 71 guided lessons: 10 for Linux, 13 for Docker, 14 for Git, 17 for Kubernetes and 17 for SQL. No install, no account and no server.",
       "features": [
-        "Pipes, redirects, globs, variables, aliases and history expansion",
-        "docker run, exec, logs, build, volumes and networks",
+        "Linux: pipes, redirects, scripts, permissions and history expansion",
+        "Docker: run, exec, logs, build, volumes, networks and Compose",
+        "Git: branches, conflicts, stash, interactive rebase and remotes",
+        "Kubernetes: deployments, services, probes, Ingress and roles with kubectl",
+        "SQL: psql on a real PostgreSQL, with a sample shop to query",
         "Lessons that check the command you actually ran, and never type for you",
         "Daily challenges, streaks and achievements, saved in your browser",
-        "Works on phones, with an extra key row for Tab, Ctrl+C and the arrows"
+        "Works on phones, with the lesson in sight and an extra key row for Tab, Ctrl+C and the arrows",
+        "Any of the five terminals can go in another page with an iframe"
       ],
       "role": "Creator and developer"
     },
