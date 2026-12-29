@@ -264,7 +264,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "terminal-playground",
-    tech: ["React", "Typescript", "Vite", "xterm.js", "Zustand", "Tailwind CSS", "Vitest"],
+    tech: ["React", "Typescript", "Vite", "xterm.js", "Zustand", "PGlite", "Tailwind CSS", "Vitest"],
     image: "/showcase/terminal-playground/terminal-playground.webp",
     imageWidth: 1600,
     imageHeight: 900,
@@ -274,8 +274,10 @@ export const PROJECTS: Project[] = [
     featured: true,
     gallery: [
       { src: "/showcase/terminal-playground/workbench.webp", width: 1600, height: 1000 },
-      { src: "/showcase/terminal-playground/lesson.webp", width: 1600, height: 1000 },
       { src: "/showcase/terminal-playground/docker.webp", width: 1600, height: 1000 },
+      { src: "/showcase/terminal-playground/git.webp", width: 1600, height: 1000 },
+      { src: "/showcase/terminal-playground/kubernetes.webp", width: 1600, height: 1000 },
+      { src: "/showcase/terminal-playground/sql.webp", width: 1600, height: 1000 },
       { src: "/showcase/terminal-playground/mobile.webp", width: 1600, height: 1000 },
     ],
   },

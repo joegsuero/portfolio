@@ -252,22 +252,27 @@
     },
     "terminal-playground": {
       "title": "Terminal Playground",
-      "description": "Una shell de Linux y una CLI de Docker simuladas en el navegador, con lecciones que comprueban lo que escribes.",
-      "longDescription": "Un sitio para aprender la línea de comandos usándola. Abres una pestaña y tienes una shell que se comporta como la real, con tuberías, redirecciones, tail -f y Ctrl+C, pero cada archivo, proceso y contenedor está simulado en tu navegador. Puedes romper lo que quieras y no pasa nada.",
-      "problem": "Lo más difícil de aprender la terminal suele ser todo lo que la rodea: instalar una máquina virtual con Linux o Docker, temer lo que pueda borrar un rm -rf y seguir tutoriales que te dejan copiar comandos sin entenderlos.",
+      "description": "Cinco terminales en el navegador (Linux, Docker, Git, Kubernetes y SQL), con lecciones que comprueban lo que escribes.",
+      "longDescription": "Un sitio para aprender la línea de comandos usándola. Abres una pestaña y tienes una terminal que se comporta como la real: tuberías, tail -f y Ctrl+C en la shell, conflictos por resolver en Git, pods que se reinician en Kubernetes. Cada archivo, contenedor y clúster está simulado en tu navegador, y solo la base de datos es de verdad: un PostgreSQL que también corre ahí. Puedes romper lo que quieras y no pasa nada.",
+      "problem": "Lo más difícil de aprender la terminal suele ser todo lo que la rodea: instalar una máquina virtual con Linux, Docker o un clúster, temer lo que pueda borrar un rm -rf y seguir tutoriales que te dejan copiar comandos sin entenderlos.",
       "approach": [
-        "Un intérprete de shell escrito en TypeScript: un parser de la sintaxis de bash, un sistema de archivos virtual compartido por todos los paneles y más de 60 comandos.",
-        "Un daemon de Docker simulado, con sus imágenes, contenedores, volúmenes y redes, que responde con los mensajes de error reales de Docker.",
+        "Un intérprete de shell escrito en TypeScript: un parser de la sintaxis de bash, un sistema de archivos virtual compartido por todos los paneles, permisos que se cumplen y más de 200 comandos.",
+        "Un daemon de Docker y un clúster de Kubernetes simulados. Las imágenes se construyen con tu Dockerfile, los pods se programan y se reinician mientras miras, y los errores son los de las herramientas reales.",
+        "Git sobre esos mismos archivos, con los identificadores de commit que daría el real. Para SQL no hay simulación: es PostgreSQL compilado a WebAssembly, en un web worker.",
         "Un motor sin nada de React, así que las pruebas lo ejecutan en Node. Recorren cada lección paso a paso y fallan si el simulador no puede ejecutar alguno.",
         "Una interfaz centrada en la terminal, sobre xterm.js: paneles divididos al estilo de tmux, salida en vivo para ping y tail -f, y una guía que sigue los comandos que ejecutas."
       ],
-      "outcome": "En línea y open source con licencia MIT, con 22 lecciones guiadas: 10 de Linux y 12 de Docker. Sin instalación, sin cuenta y sin servidor. Lo siguiente es Git y Kubernetes.",
+      "outcome": "En línea y open source con licencia MIT, con 71 lecciones guiadas: 10 de Linux, 13 de Docker, 14 de Git, 17 de Kubernetes y 17 de SQL. Sin instalación, sin cuenta y sin servidor.",
       "features": [
-        "Tuberías, redirecciones, globs, variables, alias y expansión del historial",
-        "docker run, exec, logs, build, volúmenes y redes",
+        "Linux: tuberías, redirecciones, scripts, permisos y expansión del historial",
+        "Docker: run, exec, logs, build, volúmenes, redes y Compose",
+        "Git: ramas, conflictos, stash, rebase interactivo y remotos",
+        "Kubernetes: deployments, servicios, probes, Ingress y roles con kubectl",
+        "SQL: psql sobre un PostgreSQL real, con una tienda de ejemplo para consultar",
         "Lecciones que comprueban el comando que ejecutaste y nunca escriben por ti",
         "Retos diarios, rachas y logros guardados en tu navegador",
-        "Funciona en el móvil, con una fila extra de teclas para Tab, Ctrl+C y las flechas"
+        "Funciona en el móvil, con la lección a la vista y una fila extra de teclas para Tab, Ctrl+C y las flechas",
+        "Cualquiera de las cinco terminales se puede poner en otra página con un iframe"
       ],
       "role": "Creador y desarrollador"
     },
