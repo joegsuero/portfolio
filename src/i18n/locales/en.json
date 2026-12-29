@@ -271,7 +271,8 @@
         "SQL: psql on a real PostgreSQL, with a sample shop to query",
         "Lessons that check the command you actually ran, and never type for you",
         "Daily challenges, streaks and achievements, saved in your browser",
-        "Works on phones, with the lesson in sight and an extra key row for Tab, Ctrl+C and the arrows"
+        "Works on phones, with the lesson in sight and an extra key row for Tab, Ctrl+C and the arrows",
+        "Any of the five terminals can go in another page with an iframe"
       ],
       "role": "Creator and developer"
     },

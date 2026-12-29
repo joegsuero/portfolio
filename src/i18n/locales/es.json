@@ -271,7 +271,8 @@
         "SQL: psql sobre un PostgreSQL real, con una tienda de ejemplo para consultar",
         "Lecciones que comprueban el comando que ejecutaste y nunca escriben por ti",
         "Retos diarios, rachas y logros guardados en tu navegador",
-        "Funciona en el móvil, con la lección a la vista y una fila extra de teclas para Tab, Ctrl+C y las flechas"
+        "Funciona en el móvil, con la lección a la vista y una fila extra de teclas para Tab, Ctrl+C y las flechas",
+        "Cualquiera de las cinco terminales se puede poner en otra página con un iframe"
       ],
       "role": "Creador y desarrollador"
     },
